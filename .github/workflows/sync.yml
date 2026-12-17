@@ -16,10 +16,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           exec > >(tee log.txt) 2>&1
-          trap 'c=$?; [ $c = 0 ] || echo "::error::$(tail -n 5 log.txt | tr "\n" " ")"' EXIT
+          trap 'c=$?; [ $c = 0 ] || echo "::error::$(grep -v "^+" log.txt | tail -n 5 | tr "\n" " ")"' EXIT
           set -x
           src=antoncool523/Dynamic-Island
-          v=$(gh release view -R $src --json tagName -q .tagName)
+          v=$(gh api repos/$src/releases/latest -q .tag_name)
           gh release view $v -R $GITHUB_REPOSITORY >/dev/null 2>&1 && exit 0
-          gh release download $v -R $src -D dist
+          gh api repos/$src/releases/latest -q ".assets[].browser_download_url" | xargs -n1 curl -fsSL --create-dirs --output-dir dist -O
           gh release create $v dist/* -R $GITHUB_REPOSITORY --title $v --notes "Dynamic Island $v"
