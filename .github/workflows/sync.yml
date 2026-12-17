@@ -15,6 +15,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          exec > >(tee log.txt) 2>&1
+          trap 'c=$?; [ $c = 0 ] || echo "::error::$(tail -n 5 log.txt | tr "\n" " ")"' EXIT
+          set -x
           src=antoncool523/Dynamic-Island
           v=$(gh release view -R $src --json tagName -q .tagName)
           gh release view $v -R $GITHUB_REPOSITORY >/dev/null 2>&1 && exit 0
