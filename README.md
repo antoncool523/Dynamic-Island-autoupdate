@@ -1,5 +1,5 @@
 # Dynamic Island – Downloads
 
-Installer und Updates unter **Releases**. Der Code liegt in `Dynamic-Island`.
+Installers and updates are under **Releases**. The code lives in `Dynamic-Island`.
 
-Die neueste Setup.exe: [Releases](../../releases/latest)
+Latest setup file: [Releases](../../releases/latest)
